@@ -1,0 +1,9 @@
+# CocoaPods dependencies are restored with pod install.
+/project/Example/QuickStart/Pods/
+
+# macOS & Xcode
+.DS_Store
+**/xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
