@@ -14,9 +14,9 @@ target 'QuickStart' do
   # 图片加载
   pod 'SDWebImage', '5.12.2'
   #远程依赖
-  pod 'SUDGI', "~> #{sdk_version}"
+  pod 'SUDGI', sdk_version
   # 可选：按实际业务启用广告源
-#  pod 'SUDM/admob', "~> #{sdk_version}"
+#  pod 'SUDM/admob', sdk_version
   pod 'SUDOPWrappedClientKit', :path => '../../SUDOPWrappedClientKit/'
   pod 'SUDGIWrapper', :path => '../../SUDGIWrapper/'
 

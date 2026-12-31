@@ -42,7 +42,7 @@ DEPENDENCIES:
   - Masonry
   - MJExtension
   - SDWebImage (= 5.12.2)
-  - SUDGI (~> 3.3.0)
+  - SUDGI (= 3.3.0)
   - SUDGIWrapper (from `../../SUDGIWrapper/`)
   - SUDOPWrappedClientKit (from `../../SUDOPWrappedClientKit/`)
   - SVProgressHUD (~> 2.2.5)
@@ -77,6 +77,6 @@ SPEC CHECKSUMS:
   SUDReport: 01bdf3ffb87123aa6c3a80051a9833604016b272
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
 
-PODFILE CHECKSUM: 72ac70154215e86c24aacd6d4bad1d3d6437bccd
+PODFILE CHECKSUM: dd036b7e32fd498566134d1a85cf52b356f577ab
 
 COCOAPODS: 1.16.2

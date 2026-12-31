@@ -28,7 +28,7 @@ Both paths share the `SUDGI` SDK binary, while separating host capabilities into
 - Xcode with the iOS SDK
 - CocoaPods for the bundled QuickStart workspace and local Pods
 
-The shared SDK version is declared in `project/Example/QuickStart/Podfile`; the current value is `SUDGI ~> 3.3.0`.
+The shared SDK version is declared in `project/Example/QuickStart/Podfile`; the current value is `SUDGI 3.3.0`.
 
 ## Run the demo
 
@@ -109,10 +109,10 @@ use_frameworks!
 sdk_version = '3.3.0'
 
 target 'YourAppTarget' do
-  pod 'SUDGI', "~> #{sdk_version}"
+  pod 'SUDGI', sdk_version
 
   # Optional: enable ad adapter when advertising is required
-  # pod 'SUDM/admob', "~> #{sdk_version}"
+  # pod 'SUDM/admob', sdk_version
 
   # OP default host wrapper (as needed)
   pod 'SUDOPWrappedClientKit', :path => '../../SUDOPWrappedClientKit/'
@@ -127,7 +127,7 @@ Notes:
 - `SUDGI` automatically brings in `SUDCoreKit` and `SUDReport`; you do not need to declare them separately.
 - `SUDOPWrappedClientKit` provides default host implementations for Toast, Modal, ActionSheet, image picking/preview/saving, video playback, and permission dialogs.
 - `SUDGIWrapper` provides `SudGameManager`, `SudGameBaseEventHandler`, `SudFSTAPPDecorator`, `SudFSMMGDecorator`, and GI state models.
-- When enabling AdMob advertising (`pod 'SUDM/admob', '~> 3.3.0'`), configure `GADApplicationIdentifier` and the applicable `SKAdNetworkItems` in your app's `Info.plist`. Omit ad adapters if not required.
+- When enabling AdMob advertising (`pod 'SUDM/admob', sdk_version`), configure `GADApplicationIdentifier` and the applicable `SKAdNetworkItems` in your app's `Info.plist`. Omit ad adapters if not required.
 - To develop against local SDKs, place the SDK artifacts in `project/SUDSDK/`, uncomment the local SDK lines in the `Podfile`, comment out the remote SDK lines, and run `pod install`. Do not enable both local and remote declarations for the same SDK.
 
 Run:
@@ -536,7 +536,7 @@ Online documentation evolves with the SDK. Always check the documentation matchi
 
 # Troubleshooting
 
-## CocoaPods cannot find `SUDGI (~> 3.3.0)`
+## CocoaPods cannot find `SUDGI (3.3.0)`
 
 Ensure `source 'https://github.com/SUD-GLOBAL/Specs.git'` appears before the CocoaPods CDN source in your `Podfile` and run `pod install --repo-update`. The SUD Specs repository is public and requires no credentials.
 
