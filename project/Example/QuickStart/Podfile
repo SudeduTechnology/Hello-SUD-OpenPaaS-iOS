@@ -4,6 +4,8 @@ source 'https://cdn.cocoapods.org/'
 platform :ios, '15.0'
 use_frameworks!
 
+sdk_version = '3.3.0'
+
 target 'QuickStart' do
   pod 'Masonry'
   pod 'SVProgressHUD', '~> 2.2.5'
@@ -11,15 +13,10 @@ target 'QuickStart' do
   pod 'AFNetworking'
   # 图片加载
   pod 'SDWebImage', '5.12.2'
-  #本地依赖
-#  pod 'SUDCoreKit', :path => '../../'
-#  pod 'SUDReport', :path => '../../'
-#  pod 'SUDGI', :path => '../../'
-#  pod 'SUDM/admob', :path => '../../'
   #远程依赖
-  pod 'SUDGI', '~> 3.2.0'
+  pod 'SUDGI', "~> #{sdk_version}"
   # 可选：按实际业务启用广告源
-#  pod 'SUDM/admob', '~> 3.2.0'
+#  pod 'SUDM/admob', "~> #{sdk_version}"
   pod 'SUDOPWrappedClientKit', :path => '../../SUDOPWrappedClientKit/'
   pod 'SUDGIWrapper', :path => '../../SUDGIWrapper/'
 

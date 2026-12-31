@@ -28,7 +28,7 @@
 - Xcode（含 iOS SDK）
 - CocoaPods（用于示例工程与本地 Pod 依赖）
 
-示例工程默认依赖的 SDK 版本定义在 `project/Example/QuickStart/Podfile`，当前为 `SUDGI ~> 3.2.0`。
+示例工程默认依赖的 SDK 版本定义在 `project/Example/QuickStart/Podfile`，当前为 `SUDGI ~> 3.3.0`。
 
 ## 快速运行 Demo
 
@@ -106,11 +106,13 @@ source 'https://cdn.cocoapods.org/'
 platform :ios, '15.0'
 use_frameworks!
 
+sdk_version = '3.3.0'
+
 target 'YourAppTarget' do
-  pod 'SUDGI', '~> 3.2.0'
+  pod 'SUDGI', "~> #{sdk_version}"
 
   # 可选：按实际业务启用广告适配器
-  # pod 'SUDM/admob', '~> 3.2.0'
+  # pod 'SUDM/admob', "~> #{sdk_version}"
 
   # OP 宿主默认封装（按需引入）
   pod 'SUDOPWrappedClientKit', :path => '../../SUDOPWrappedClientKit/'
@@ -125,7 +127,7 @@ end
 - `SUDGI` 会自动引入 `SUDCoreKit` 和 `SUDReport`，无需单独声明。
 - `SUDOPWrappedClientKit` 提供 OP 游戏所需的默认 Toast、Modal、ActionSheet、图片选择/预览/保存、视频播放及系统权限引导封装。
 - `SUDGIWrapper` 提供 GI 所需的 `SudGameManager`、`SudGameBaseEventHandler`、`SudFSTAPPDecorator`、`SudFSMMGDecorator` 及状态模型。
-- 如需接入 AdMob 广告，启用 `pod 'SUDM/admob', '~> 3.2.0'`，并在宿主 `Info.plist` 中配置 `GADApplicationIdentifier` 与对应的 `SKAdNetworkItems`。不需要广告时请勿引入冗余广告依赖。
+- 如需接入 AdMob 广告，启用 `pod 'SUDM/admob', '~> 3.3.0'`，并在宿主 `Info.plist` 中配置 `GADApplicationIdentifier` 与对应的 `SKAdNetworkItems`。不需要广告时请勿引入冗余广告依赖。
 - 需要调试本地 SDK 时，先将 SDK 产物放入 `project/SUDSDK/`，取消 `Podfile` 中本地 SDK 依赖的注释，同时注释对应的远程 SDK 依赖，再执行 `pod install`。同一 SDK 的本地和远程声明不要同时启用。
 
 执行安装：
@@ -140,9 +142,9 @@ pod install --repo-update
 
 | Package URL | 版本规则 | Product |
 | --- | --- | --- |
-| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.2.0` | `SUDOPWrappedClientKit` |
-| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.2.0` | `SUDGI` |
-| `https://github.com/SUD-GLOBAL/sud-m-ios.git` | Exact Version `3.2.0` | `SUDM-admob` |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.3.0` | `SUDOPWrappedClientKit` |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.3.0` | `SUDGI` |
+| `https://github.com/SUD-GLOBAL/sud-m-ios.git` | Exact Version `3.3.0` | `SUDM-admob` |
 
 - 仅需在同一个 Target 中选择一种安装方式（CocoaPods 或 SwiftPM），不要重复引入。
 - 若启用 `SUDM-admob`，请在 **Other Linker Flags** 中保留 `$(inherited)` 并添加 `-ObjC`。
@@ -636,7 +638,7 @@ xcodebuild build \
 
 # 常见问题
 
-## CocoaPods 找不到 `SUDGI (~> 3.2.0)`
+## CocoaPods 找不到 `SUDGI (~> 3.3.0)`
 
 确认 `Podfile` 顶部已配置 SUD 公开 Specs 源 `source 'https://github.com/SUD-GLOBAL/Specs.git'`（位于 CocoaPods CDN 源之前），并执行 `pod install --repo-update`。该 Specs 仓库为公开仓库，无需凭据。
 

@@ -19,10 +19,10 @@ PODS:
   - SDWebImage (5.12.2):
     - SDWebImage/Core (= 5.12.2)
   - SDWebImage/Core (5.12.2)
-  - SUDCoreKit (3.2.0)
-  - SUDGI (3.2.0):
-    - SUDCoreKit (= 3.2.0)
-    - SUDReport (= 3.2.0)
+  - SUDCoreKit (3.3.0)
+  - SUDGI (3.3.0):
+    - SUDCoreKit (= 3.3.0)
+    - SUDReport (= 3.3.0)
   - SUDGIWrapper (1.0.0):
     - MJExtension (~> 3.4.1)
     - SUDGI
@@ -33,8 +33,8 @@ PODS:
     - MJExtension (~> 3.4.1)
     - SDWebImage
     - SUDGI
-  - SUDReport (3.2.0):
-    - SUDCoreKit (= 3.2.0)
+  - SUDReport (3.3.0):
+    - SUDCoreKit (= 3.3.0)
   - SVProgressHUD (2.2.5)
 
 DEPENDENCIES:
@@ -42,7 +42,7 @@ DEPENDENCIES:
   - Masonry
   - MJExtension
   - SDWebImage (= 5.12.2)
-  - SUDGI (~> 3.2.0)
+  - SUDGI (~> 3.3.0)
   - SUDGIWrapper (from `../../SUDGIWrapper/`)
   - SUDOPWrappedClientKit (from `../../SUDOPWrappedClientKit/`)
   - SVProgressHUD (~> 2.2.5)
@@ -70,13 +70,13 @@ SPEC CHECKSUMS:
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJExtension: 21c5f6f8c4d5d8844b7ae8fbae08fed0b501f961
   SDWebImage: 240e5c12b592fb1268c1d03b8c90d90e8c2ffe82
-  SUDCoreKit: 31f8bb391b211a9060826e9467be39dba8a5e909
-  SUDGI: a5c4fb02f4ab8044876e6b7a67b9492c89bc0651
+  SUDCoreKit: 373f2971557b50b164bc77f99fb54a581dfcb9ef
+  SUDGI: 64b2ee90d4dbe810eb785d7a0dc6bf7f07c1762b
   SUDGIWrapper: d8d9ddd027ed36b964584249027ce7712b2b1137
   SUDOPWrappedClientKit: a9da719789675d227016779c055d0e8748fa1ced
-  SUDReport: 481a0e7c12b18d480cc7db64059b853c806987dd
+  SUDReport: 01bdf3ffb87123aa6c3a80051a9833604016b272
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
 
-PODFILE CHECKSUM: f9fa866a88b626390e088cf159218553fc11dfe2
+PODFILE CHECKSUM: 72ac70154215e86c24aacd6d4bad1d3d6437bccd
 
 COCOAPODS: 1.16.2

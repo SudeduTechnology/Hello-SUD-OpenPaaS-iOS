@@ -28,7 +28,7 @@ Both paths share the `SUDGI` SDK binary, while separating host capabilities into
 - Xcode with the iOS SDK
 - CocoaPods for the bundled QuickStart workspace and local Pods
 
-The shared SDK version is declared in `project/Example/QuickStart/Podfile`; the current value is `SUDGI ~> 3.2.0`.
+The shared SDK version is declared in `project/Example/QuickStart/Podfile`; the current value is `SUDGI ~> 3.3.0`.
 
 ## Run the demo
 
@@ -106,11 +106,13 @@ source 'https://cdn.cocoapods.org/'
 platform :ios, '15.0'
 use_frameworks!
 
+sdk_version = '3.3.0'
+
 target 'YourAppTarget' do
-  pod 'SUDGI', '~> 3.2.0'
+  pod 'SUDGI', "~> #{sdk_version}"
 
   # Optional: enable ad adapter when advertising is required
-  # pod 'SUDM/admob', '~> 3.2.0'
+  # pod 'SUDM/admob', "~> #{sdk_version}"
 
   # OP default host wrapper (as needed)
   pod 'SUDOPWrappedClientKit', :path => '../../SUDOPWrappedClientKit/'
@@ -125,7 +127,7 @@ Notes:
 - `SUDGI` automatically brings in `SUDCoreKit` and `SUDReport`; you do not need to declare them separately.
 - `SUDOPWrappedClientKit` provides default host implementations for Toast, Modal, ActionSheet, image picking/preview/saving, video playback, and permission dialogs.
 - `SUDGIWrapper` provides `SudGameManager`, `SudGameBaseEventHandler`, `SudFSTAPPDecorator`, `SudFSMMGDecorator`, and GI state models.
-- When enabling AdMob advertising (`pod 'SUDM/admob', '~> 3.2.0'`), configure `GADApplicationIdentifier` and the applicable `SKAdNetworkItems` in your app's `Info.plist`. Omit ad adapters if not required.
+- When enabling AdMob advertising (`pod 'SUDM/admob', '~> 3.3.0'`), configure `GADApplicationIdentifier` and the applicable `SKAdNetworkItems` in your app's `Info.plist`. Omit ad adapters if not required.
 - To develop against local SDKs, place the SDK artifacts in `project/SUDSDK/`, uncomment the local SDK lines in the `Podfile`, comment out the remote SDK lines, and run `pod install`. Do not enable both local and remote declarations for the same SDK.
 
 Run:
@@ -140,9 +142,9 @@ In Xcode, choose **File > Add Package Dependencies…** and add the required pro
 
 | Package URL | Dependency rule | Product |
 | --- | --- | --- |
-| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.2.0` | `SUDOPWrappedClientKit` |
-| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.2.0` | `SUDGI` |
-| `https://github.com/SUD-GLOBAL/sud-m-ios.git` | Exact Version `3.2.0` | `SUDM-admob` |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.3.0` | `SUDOPWrappedClientKit` |
+| `https://github.com/SUD-GLOBAL/sud-gi-ios.git` | Exact Version `3.3.0` | `SUDGI` |
+| `https://github.com/SUD-GLOBAL/sud-m-ios.git` | Exact Version `3.3.0` | `SUDM-admob` |
 
 Use only one package manager (CocoaPods or SwiftPM) per target. When adding `SUDM-admob`, add `-ObjC` under **Other Linker Flags** while keeping `$(inherited)`.
 
@@ -534,7 +536,7 @@ Online documentation evolves with the SDK. Always check the documentation matchi
 
 # Troubleshooting
 
-## CocoaPods cannot find `SUDGI (~> 3.2.0)`
+## CocoaPods cannot find `SUDGI (~> 3.3.0)`
 
 Ensure `source 'https://github.com/SUD-GLOBAL/Specs.git'` appears before the CocoaPods CDN source in your `Podfile` and run `pod install --repo-update`. The SUD Specs repository is public and requires no credentials.
 
